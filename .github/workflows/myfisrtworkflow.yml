@@ -15,4 +15,21 @@ jobs:
    
        - name: typing for verficication
          run: echo "it is sucessfull"
-       
+       - name: calling sleep
+         run: sleep 20             # tells the Ubuntu runner to pause for 20 seconds.
+         
+  job2:
+    name: JOB2
+    runs-on: ubuntu-latest
+    steps:
+      - name: checking the hostname for runner
+        run: hostname
+      - name: running multiple commands
+        run: |                              # | sign is used when we want to run multiple commands
+          echo "hi from devsecops"
+          echo "current time is 'date'"
+          sleep 20                           
+          
+   
+    
+  
