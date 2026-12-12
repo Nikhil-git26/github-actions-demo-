@@ -46,6 +46,19 @@ jobs:
        - name: job with multiple dependencies
          run : sleep 10
 
+ # RUNNING WORKFLOWS ON WINDOWS
+
+  job5:
+    name: JOB5
+    needs: job4
+    runs-on: windows-latest
+    steps:
+      - name: running workflow on windows
+        shell: pwsh
+        run: get-computerinfo
+
+
+
 
 
 
