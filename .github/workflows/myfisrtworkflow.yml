@@ -1,70 +1,23 @@
-name: my-first-workflow
 
 on: 
- schedule:
-   - cron: "5 * * * *"
- workflow_dispatch:
- push:
-
+  push:
 
 jobs:
   job1:
-     name: JOB1
-     runs-on: ubuntu-latest
-     steps:
-       - name: running single command in job1
-         run: echo "this is my fisrt github workflow"
-       
-       - name: checking OS release for github hosted runner
-         run: cat /etc/os-release
-   
-       - name: typing for verficication
-         run: echo "it is sucessfull"
-       - name: calling sleep
-         run: sleep 20             # tells the Ubuntu runner to pause for 20 seconds.
-         
-  job2:
-    name: JOB2
+    name: JOB1
     runs-on: ubuntu-latest
     steps:
-      - name: checking the hostname for runner
-        run: hostname
-      - name: running multiple commands
-        run: |                              # | sign is used when we want to run multiple commands
-          echo "hi from devsecops"
-          echo "current time is 'date'"
-          sleep 20                           
-          
-  job3:
-     name: JOB3
-     needs: job1                   # this defines that job3 will run after job1
-     runs-on: ubuntu-latest
-     steps:
-       - name: job with single dependency
-         run: sleep 10
-    
-  job4:
-     name: JOB4
-     needs: [job1, job2, job3]       # this defines that job4 will run after job1, job2, job3 gets completed
-     runs-on: ubuntu-latest
-     steps:
-       - name: job with multiple dependencies
-         run : sleep 10
-
- # RUNNING WORKFLOWS ON WINDOWS
-
-  job5:
-    name: JOB5
-    needs: job4
-    runs-on: windows-latest
-    steps:
-      - name: running workflow on windows
-        shell: pwsh
-        run: get-computerinfo
-
-
-
-
-
+      - name: step-1
+        run: |
+          pwd
+          ls -ltr
+          hostname
+      - name: step-2 - checkout      # checkout is an step that will checkout the repository in build runner 
+        uses: actions/checkout@v5.1.0    ## by default checkout the default repository and its details like no. of files in it 
+      - name: step-3
+        run: |
+          pwd
+          ls -ltr
+          hostname
 
 
