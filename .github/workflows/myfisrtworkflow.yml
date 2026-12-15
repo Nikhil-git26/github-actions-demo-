@@ -16,11 +16,43 @@ jobs:
         uses: actions/checkout@v7   ## by default checkout the default repository and its details like no. of files in it 
       - name: step-3
         run: |
+          mkdir artifacts 
           echo 'pwd' >> myartifact.txt   
-          ls -ltr
-          hostname  
+          echo 'ls -ltr' >> artifacts/list.txt
+          echo ' hostname' >> artifacts/hostname.txt  
       - name: upload single file
         uses: actions/upload-artifact@v7  
         with:
           name : single_file     
-          path : ./myartifact.txt    # the path of an file where out of   echo 'pwd' >> myartifact.txt will be saved 
+          path : ./myartifact.txt    # the path of an file where output of   echo 'pwd' >> myartifact.txt will be saved 
+      - name: upload from directory
+        uses: actions/upload-artifact@v7 
+        with:
+          name : directory_artifacts
+          path : artifacts/ 
+
+        # uploading files from multiple paths   
+      - name: upload from multiple paths
+        uses: actions/upload-artifact@v7
+        with:
+          name : multiple_paths
+          path :  |             # to upload files from multiple paths add | sign in path
+            ./myartifact.txt
+            artifacts/
+
+      
+     # excluding a specific file (use exclusion keyword)
+      
+      - name: upload from multiple paths with exclusion
+        uses: actions/upload-artifact@v7
+        with:
+          name : multiple_paths_with_exclusion
+          path :  |           
+            ./myartifact.txt
+            artifacts/
+            !**/hostname.txt    
+
+     # (!**/hostname.txt)  defines that anywhere in this heirarchy the file name hostname.txt should be excluded      
+   
+
+      
