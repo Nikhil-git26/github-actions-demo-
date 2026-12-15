@@ -13,14 +13,14 @@ jobs:
           ls -ltr
           hostname
       - name: step-2 - checkout      # checkout is an step that will checkout the repository in build runner 
-        uses: actions/checkout@v5.1.0    ## by default checkout the default repository and its details like no. of files in it 
+        uses: actions/checkout@v7   ## by default checkout the default repository and its details like no. of files in it 
       - name: step-3
         run: |
           echo 'pwd' >> myartifact.txt   
           ls -ltr
           hostname  
       - name: upload single file
-        uses: actions/upload-artifact@v5.1.0    
+        uses: actions/upload-artifact@v7  
         with:
           name : single_file     
           path : ./myartifact.txt    # the path of an file where out of   echo 'pwd' >> myartifact.txt will be saved 
