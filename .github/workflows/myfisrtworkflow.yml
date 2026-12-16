@@ -1,5 +1,4 @@
-
-on: 
+on:
   push:
 
 jobs:
@@ -12,91 +11,68 @@ jobs:
           pwd
           ls -ltr
           hostname
-      - name: step-2 - checkout      # checkout is an step that will checkout the repository in build runner 
-        uses: actions/checkout@v7   ## by default checkout the default repository and its details like no. of files in it 
+
+      - name: step-2 - checkout      # checkout is a step that checks out the repository on the build runner
+        uses: actions/checkout@v7   ## by default checkout the default repository and its files
+
       - name: step-3
         run: |
-          mkdir artifacts 
-          echo 'pwd' >> myartifact.txt   
-          echo 'ls -ltr' >> artifacts/list.txt
-          echo ' hostname' >> artifacts/hostname.txt  
-      - name: upload single file
-        uses: actions/upload-artifact@v7  
-        with:
-          name : single_file     
-          path : ./myartifact.txt    # the path of an file where output of   echo 'pwd' >> myartifact.txt will be saved 
-      - name: upload from directory
-        uses: actions/upload-artifact@v7 
-        with:
-          name : directory_artifacts
-          path : artifacts/ 
+          mkdir -p artifacts
+          pwd > myartifact.txt
+          ls -ltr > artifacts/list.txt
+          hostname > artifacts/hostname.txt
 
-        # uploading files from multiple paths   
+      - name: upload single file
+        uses: actions/upload-artifact@v7
+        with:
+          name: single_file
+          path: ./myartifact.txt    # the path of the file where the output of pwd is saved
+
+      - name: upload from directory
+        uses: actions/upload-artifact@v7
+        with:
+          name: directory_artifacts
+          path: artifacts/
+
+      # uploading files from multiple paths
       - name: upload from multiple paths
         uses: actions/upload-artifact@v7
         with:
-          name : multiple_paths
-          path :  |             # to upload files from multiple paths add | sign in path
+          name: multiple_paths
+          path: |                   # to upload files from multiple paths, add | in path
             ./myartifact.txt
             artifacts/
 
-      
-     # excluding a specific file (use exclusion keyword)
-      
+      # excluding a specific file (use exclusion keyword)
       - name: upload from multiple paths with exclusion
         uses: actions/upload-artifact@v7
         with:
-          name : multiple_paths_with_exclusion
-          path :  |           
+          name: multiple_paths_with_exclusion
+          path: |
             ./myartifact.txt
             artifacts/
-            !**/hostname.txt    
+            !**/hostname.txt
 
-     # (!**/hostname.txt)  defines that anywhere in this heirarchy the file name hostname.txt should be excluded      
+      # (!**/hostname.txt) defines that anywhere in this hierarchy, the file named hostname.txt should be excluded
 
-
-
-    # session18:- passing artifacts between jobs (uploading & downloading files)
-    
+  # session18:- passing artifacts between jobs (uploading & downloading files)
   job2:
     name: JOB2
-    runs-on : ubuntu-latest
+    needs: job1
+    runs-on: ubuntu-latest
     steps:
       - name: checking the current directory
         run: |
           pwd
           ls -ltr
+
       - name: download single file artifact
-        uses:  actions/download-artifact@v7     # it will tell actions that downlaod artifact  
-        with:                                          #with name single file 
-          name : single_file     # name of the single file that needs to be downlaoded
+        uses: actions/download-artifact@v8     # it tells Actions to download an artifact
+        with:                                  # with the name single_file
+          name: single_file     # name of the single file artifact that needs to be downloaded
+          path: downloaded/
+
       - name: checking current directory post download
         run: |
           pwd
-          ls -ltr
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-   
-
-      
+          ls -ltr downloaded/
