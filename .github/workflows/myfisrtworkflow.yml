@@ -53,6 +53,50 @@ jobs:
             !**/hostname.txt    
 
      # (!**/hostname.txt)  defines that anywhere in this heirarchy the file name hostname.txt should be excluded      
+
+
+
+    # session18:- passing artifacts between jobs (uploading & downloading files)
+    
+  job2:
+    name: JOB2
+    runs-on : ubuntu-latest
+    steps:
+      - name: checking the current directory
+        run: |
+          pwd
+          ls -ltr
+      - name: download single file artifact
+        uses:  actions/download-artifact@v7     # it will tell actions that downlaod artifact  
+        with:                                          #with name single file 
+          name : single_file     # name of the single file that needs to be downlaoded
+      - name: checking current directory post download
+        run: |
+          pwd
+          ls -ltr
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
    
 
       
