@@ -76,3 +76,32 @@ jobs:
         run: |
           pwd
           ls -ltr downloaded/
+
+  
+# session19 :- downlaoding directory
+
+  job3:
+    name: JOB3
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: checking directory
+        run: |
+          pwd
+          ls -ltr
+      - name: download directory
+        uses: actions/download-artifact@v8
+        with:
+          name : directory_artifacts
+      - name: checking current directory past download
+        run: |
+          pwd
+          ls -ltr
+          
+    
+   
+
+
+
+
+          
