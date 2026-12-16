@@ -98,6 +98,41 @@ jobs:
           pwd
           ls -ltr
           
+
+
+    ## session 20 :- downloading artifacts in custom location
+
+  job4:
+     name: JOB4
+     needs: job1
+     runs-on: ubuntu-latest
+     steps:
+       - name: creating custom folder for downlaod
+         run: |
+           mkdir -p single_file
+           mkdir -p download_directory
+       - name: checking current directory
+         uses: actions/download-artifact@v8
+         with:
+           name: single_file
+           path: single_file
+       - name: 
+         uses: actions/download-artifact@v8
+         with:
+           name: directory_artifacts
+           path: download_directory
+       - name: checking current directory post downlaod
+         run: |
+           pwd
+           echo "CHECKING SINGLE FILE DIRECTORY"
+           ls -ltr single_file
+           echo "CHECKING DIRECTORY ARTIFACTS"
+           ls -ltr download_directory
+           
+           
+           
+           
+    
     
    
 
