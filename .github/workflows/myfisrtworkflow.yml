@@ -2,8 +2,8 @@ on:
   push:
     branches:
       - dev
-       -'feature-*'
-       - main
+      - 'feature-*'
+      - main
 
 jobs:
   job1:
