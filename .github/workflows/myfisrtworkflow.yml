@@ -1,5 +1,9 @@
 on:
   push:
+    branches:
+      - dev
+       -'feature-*'
+       - main
 
 jobs:
   job1:
@@ -43,18 +47,7 @@ jobs:
             ./myartifact.txt
             artifacts/
 
-      # excluding a specific file (use exclusion keyword)
-      - name: upload from multiple paths with exclusion
-        uses: actions/upload-artifact@v7
-        with:
-          name: multiple_paths_with_exclusion
-          path: |
-            ./myartifact.txt
-            artifacts/
-            !**/hostname.txt
-
-      # (!**/hostname.txt) defines that anywhere in this hierarchy, the file named hostname.txt should be excluded
-
+     
   # session18:- passing artifacts between jobs (uploading & downloading files)
   job2:
     name: JOB2
@@ -78,56 +71,7 @@ jobs:
           ls -ltr downloaded/
 
   
-# session19 :- downlaoding directory
 
-  job3:
-    name: JOB3
-    needs: job1
-    runs-on: ubuntu-latest
-    steps:
-      - name: checking directory
-        run: |
-          pwd
-          ls -ltr
-      - name: download directory
-        uses: actions/download-artifact@v8
-        with:
-          name : directory_artifacts
-      - name: checking current directory past download
-        run: |
-          pwd
-          ls -ltr
-          
-
-
-    ## session 20 :- downloading artifacts in custom location
-
-  job4:
-     name: JOB4
-     needs: job1
-     runs-on: ubuntu-latest
-     steps:
-       - name: creating custom folder for downlaod
-         run: |
-           mkdir -p single_file
-           mkdir -p download_directory
-       - name: checking current directory
-         uses: actions/download-artifact@v8
-         with:
-           name: single_file
-           path: single_file
-       - name: 
-         uses: actions/download-artifact@v8
-         with:
-           name: directory_artifacts
-           path: download_directory
-       - name: checking current directory post downlaod
-         run: |
-           pwd
-           echo "CHECKING SINGLE FILE DIRECTORY"
-           ls -ltr single_file
-           echo "CHECKING DIRECTORY ARTIFACTS"
-           ls -ltr download_directory
            
            
            
