@@ -7,7 +7,10 @@ on:
   pull_request:
    branches:
      - main
-
+env:
+  ENV_TYPE: DEV
+  APP_USER: TECHN
+  APP_PORT: 80
 jobs:
   job1:
     name: JOB1
@@ -68,11 +71,13 @@ jobs:
           name: single_file     # name of the single file artifact that needs to be downloaded
           path: downloaded/
 
-      - name: checking current directory post download
+      - name: referring the env variables
         run: |
-          pwd
-          ls -ltr downloaded/
+          echo "[INFO] running deployment for $ENV_type with user $APP_USER."
+          echo "[INFO] deployed then accessible through $APP_PORT."
+         
 
+    
   
 
            
