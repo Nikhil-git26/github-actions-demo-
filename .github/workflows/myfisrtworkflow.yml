@@ -77,6 +77,10 @@ jobs:
           echo "[INFO] running deployment for $ENV_TYPE with user $APP_USER."
           echo "[INFO] when deployed accessible through $APP_PORT."
 
+      - name: adding and refering the repository secrets
+        run: |
+          echo " Application password is ${{ secrets.APP_PASSWORD }}"
+
   
 
            
