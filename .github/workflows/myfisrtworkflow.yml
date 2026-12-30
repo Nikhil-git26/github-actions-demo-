@@ -35,8 +35,34 @@ jobs:
           name: unit-test-report
           path: reports/
       
-      
-           
+  codeql:
+    name: CodeQL
+    runs-on: ubuntu-latest
+    
+    permissions:
+      actions: read
+      contents: read
+      security-events: write # required to upload analysis reslults
+    
+    strategy:
+      matrix:
+         language: [ 'python' ]
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          # If you wish to specify a custom queries path, you can do so here or in a config file
+          # queries: ./path/to/local/codeql-queries
+
+      - name: perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+
+        with:
+          category: "security"
            
     
     
