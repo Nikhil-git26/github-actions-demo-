@@ -83,7 +83,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
       - name: Quality Gate Check
-        uses: SonarSource/sonarqube-quality-gate-action@d1f8e7c0b9f5a3e6c4f2e8f9b1e5c6d7e8f9a0b1 # v1.0.0
+        uses: SonarSource/sonarqube-quality-gate-action@v1.2.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     
